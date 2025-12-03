@@ -1,15 +1,15 @@
 import moment from 'moment'
 import { ref, onMounted } from 'vue'
 
-export default function useWeatherData({ weather }: {weather: any}) {
+export default function useWeatherData(weather) {
   const bg = ref('')
   const main = ref('')
 
-  const tempConvert = (temp: number) => {
+  const tempConvert = (temp) => {
     return Math.round(temp * 10) / 10
   }
 
-  const cardDesign = (mainColor: string, bgColor: string) => {
+  const cardDesign = (mainColor, bgColor) => {
     main.value = mainColor
     bg.value = bgColor
   }

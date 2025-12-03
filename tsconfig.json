@@ -32,7 +32,7 @@
     "src/**/*.vue",
     "tests/**/*.ts",
     "tests/**/*.tsx"
-  ],
+, "src/composables/useWeatherData.js", "src/composables/useData.js"  ],
   "exclude": [
     "node_modules"
   ]

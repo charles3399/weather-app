@@ -1,12 +1,15 @@
-<script setup lang="ts">
-import useWeatherData from './../composables/useWeatherData'
+<script setup>
+import useWeatherData from '../composables/useWeatherData'
 import { defineProps } from 'vue'
 
 const props = defineProps({
-  weather: Object,
+  weather: {
+    type: Object,
+    required: true
+  }
 })
 
-const { bg, main, weatherData } = useWeatherData(props)
+const { bg, main, weatherData } = useWeatherData(props.weather)
 </script>
 
 <template>
