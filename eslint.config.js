@@ -13,9 +13,5 @@ export default [
   {
     files: ['netlify/**/*.mjs', 'tests/**/*.js', '*.config.js'],
     languageOptions: { globals: { ...globals.node, ...globals.browser } }
-  },
-  {
-    // Title.vue predates this rule and is a single, unambiguous component.
-    rules: { 'vue/multi-word-component-names': ['error', { ignores: ['Title'] }] }
   }
 ]

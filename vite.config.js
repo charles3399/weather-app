@@ -18,8 +18,6 @@ export default defineConfig(({ command, mode }) => {
   return {
     // The Netlify plugin runs netlify/functions during local development.
     plugins: [vue(), tailwindcss(), !process.env.VITEST && netlify(unusedNetlifyFeatures)],
-    // Temporary: keeps the old variable name working until the browser stops using it.
-    envPrefix: ['VITE_', 'VUE_APP_'],
     test: {
       environment: 'happy-dom',
       include: ['tests/**/*.test.js'],
