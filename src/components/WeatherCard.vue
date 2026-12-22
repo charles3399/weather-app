@@ -22,7 +22,7 @@ const icon = computed(() => conditionLook(now.value.condition).icon)
 
     <div class="my-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
       <p class="text-8xl leading-none font-semibold">{{ temperature(now.temp, unit) }}</p>
-      <div class="text-right">
+      <div class="ml-auto text-right">
         <p class="text-xl font-semibold">
           <i :class="icon" class="fa-solid mr-2" aria-hidden="true"></i>{{ sentence(now.condition.description) }}
         </p>
