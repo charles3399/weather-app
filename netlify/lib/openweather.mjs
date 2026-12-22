@@ -38,6 +38,7 @@ export async function openWeather(path, params) {
   if (!response.ok) {
     console.error(`OpenWeather ${path} returned ${response.status}`)
     if (response.status === 401) {
+      console.error('OpenWeather rejected OPENWEATHER_API_KEY. A new key can take a while to start working.')
       throw new ApiError(500, 'config', 'The weather service is not set up correctly.')
     }
     if (response.status === 404) {

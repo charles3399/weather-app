@@ -90,6 +90,7 @@ const onSubmit = () => {
         @click="pick(place)"
       >
         <span class="font-semibold">{{ place.name }}</span>
+        <span class="sr-only">, </span>
         <span class="ml-2 text-sm text-slate-600">{{ placeRegion(place) }}</span>
       </li>
     </ul>

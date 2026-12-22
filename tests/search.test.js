@@ -139,7 +139,7 @@ describe('SearchBox', () => {
   it('tells Paris, France from Paris, Texas', async () => {
     const { box } = await open()
     expect(box.findAll('[role=option]').map((o) => o.text().replace(/\s+/g, ' '))).toEqual([
-      expect.stringMatching(/Paris.*Ile-de-France, France/), expect.stringMatching(/Paris.*Texas, United States/)
+      'Paris, Ile-de-France, France', 'Paris, Texas, United States'
     ])
     box.unmount()
   })

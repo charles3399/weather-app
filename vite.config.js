@@ -11,8 +11,12 @@ export default defineConfig(({ command, mode }) => {
   if (command === 'serve' && !process.env.VITEST) {
     // The Netlify plugin does not read .env files, so hand the key to the local
     // functions here. Without a VITE_ prefix it never reaches the browser.
-    const { OPENWEATHER_API_KEY } = loadEnv(mode, process.cwd(), 'OPENWEATHER_')
-    if (OPENWEATHER_API_KEY) process.env.OPENWEATHER_API_KEY = OPENWEATHER_API_KEY
+    // loadEnv prefers variables that are already set, so clear ours first: otherwise
+    // a key changed while the server is running would be ignored.
+    const inherited = process.env.OPENWEATHER_API_KEY
+    delete process.env.OPENWEATHER_API_KEY
+    const key = loadEnv(mode, process.cwd(), 'OPENWEATHER_').OPENWEATHER_API_KEY || inherited
+    if (key) process.env.OPENWEATHER_API_KEY = key
   }
 
   return {
