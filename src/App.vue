@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watchEffect } from 'vue'
+import DailyForecast from './components/DailyForecast.vue'
 import SearchBox from './components/SearchBox.vue'
 import UnitToggle from './components/UnitToggle.vue'
 import WeatherCard from './components/WeatherCard.vue'
@@ -7,9 +8,15 @@ import WeatherSkeleton from './components/WeatherSkeleton.vue'
 import useWeather from './composables/useWeather'
 import { conditionLook, DEFAULT_SKY } from './lib/conditions'
 import { exampleCities, placeId } from './lib/places'
+import { loadSaved, save } from './lib/saved'
 
-const { shown, loading, error, showPlace, retry } = useWeather()
-const unit = ref('C')
+const saved = loadSaved()
+const { shown, loading, error, showPlace, showMyLocation, retry } = useWeather()
+const unit = ref(saved.unit)
+
+if (saved.place) showPlace(saved.place)
+
+watchEffect(() => save({ place: shown.value?.place ?? saved.place, unit: unit.value }))
 
 const sky = computed(() => shown.value ? conditionLook(shown.value.weather.current.condition).sky : DEFAULT_SKY)
 
@@ -20,13 +27,23 @@ watchEffect(() => {
 </script>
 
 <template>
-  <div class="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-4 py-6">
+  <div class="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-4 py-6 lg:max-w-4xl">
     <header class="flex items-center justify-between gap-4">
       <h1 class="text-xl font-semibold">Weather App</h1>
       <UnitToggle v-model="unit" />
     </header>
 
-    <SearchBox @pick="showPlace" />
+    <SearchBox @pick="showPlace">
+      <button
+        type="button"
+        aria-label="Use my location"
+        title="Use my location"
+        class="focus-ring size-11 shrink-0 cursor-pointer rounded-lg hover:bg-white/15"
+        @click="showMyLocation"
+      >
+        <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
+      </button>
+    </SearchBox>
 
     <main class="flex-1" :aria-busy="loading">
       <p role="status" class="sr-only">{{ loading ? 'Loading weather' : '' }}</p>
@@ -39,8 +56,9 @@ watchEffect(() => {
       </div>
 
       <Transition name="fade" mode="out-in">
-        <div v-if="shown" :key="placeId(shown.place)" :class="{ 'opacity-60': loading }" class="transition-opacity">
+        <div v-if="shown" :key="placeId(shown.place)" :class="{ 'opacity-60': loading }" class="grid gap-6 transition-opacity lg:grid-cols-2 lg:items-start lg:gap-10">
           <WeatherCard :place="shown.place" :weather="shown.weather" :unit="unit" />
+          <DailyForecast :weather="shown.weather" :unit="unit" />
         </div>
         <WeatherSkeleton v-else-if="loading" />
         <section v-else aria-labelledby="start-title">
