@@ -38,7 +38,7 @@ export default function useWeatherData(weather) {
         cardDesign('fa-solid fa-cloud-showers-heavy text-gray-300', 'bg-gray-600 text-white')
         break
       case 'Dust':
-        cardDesign('fa-solid fa-wind', 'bg-yellow-600 text-gray-800')
+        cardDesign('fa-solid fa-wind', 'bg-amber-600 text-gray-800')
         break
       case 'Snow':
         cardDesign('fa-solid fa-snowflake', 'bg-white')
@@ -50,7 +50,7 @@ export default function useWeatherData(weather) {
         break;
       default:
         // Clear
-        cardDesign('fa-solid fa-sun text-yellow-400', 'bg-blue-500 text-white')
+        cardDesign('fa-solid fa-sun text-amber-400', 'bg-blue-500 text-white')
     }
   })
 

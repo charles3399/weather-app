@@ -7,7 +7,7 @@ export default function useData() {
     const cityName = ref('')
     const unitMode = ref('metric')
     const unitText = ref('C')
-    const apiKey = ref(process.env.VUE_APP_KEY)
+    const apiKey = ref(import.meta.env.VUE_APP_KEY)
     const loading = ref(true)
     const loadingMessage = ref('What\'s the weather look like? Type a country, city, or town!')
   

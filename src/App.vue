@@ -21,7 +21,7 @@ const {
     <Title />
     <div class="px-1 py-4 mt-1 text-center">
       <form @submit.prevent="getWeatherDatav2">
-        <input v-model="cityName" type="text" placeholder="Search a city or location" class="pb-1 border-b-2 border-gray-500 outline-none focus:border-gray-700 2xl:w-3/6 xl:w-3/6 lg:w-3/6 md:w-3/6 w-full font-bold uppercase tracking-wider placeholder-white placeholder-opacity-50 text-center text-white bg-transparent">
+        <input v-model="cityName" type="text" placeholder="Search a city or location" class="pb-1 border-b-2 border-gray-500 outline-hidden focus:border-gray-700 2xl:w-3/6 xl:w-3/6 lg:w-3/6 md:w-3/6 w-full font-bold uppercase tracking-wider placeholder:text-white/50 text-center text-white bg-transparent">
       </form>
     </div>
       <p class="text-3xl inline-block relative font-bold text-white left-1/2 cursor-pointer" @click="changeUnitv2">&deg;{{ unitText }}</p>

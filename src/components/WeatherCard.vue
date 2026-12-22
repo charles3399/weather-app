@@ -1,6 +1,5 @@
 <script setup>
 import useWeatherData from '../composables/useWeatherData'
-import { defineProps } from 'vue'
 
 const props = defineProps({
   weather: {
